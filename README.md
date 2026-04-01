@@ -55,6 +55,7 @@ Examples of target patterns:
 ## Principles
 
 See [docs/PRINCIPLES.md](docs/PRINCIPLES.md).
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the repository layer map.
 
 Short version:
 
@@ -129,6 +130,40 @@ The immediate plan is:
 4. build example tool surfaces using the system
 5. explore a SwiftUI companion once the semantics are stable
 
+## Project Workflow
+
+This repository now uses:
+
+- OpenSpec for change planning under `openspec/changes/`
+- conventional commits for release intent
+- `semantic-release` for automated GitHub and npm releases from `main`
+
+Contribution details live in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Demo Playground
+
+The repo now includes a React/Vite playground for the current pattern set.
+
+Run it locally:
+
+```bash
+npm install
+npm run demo
+```
+
+Useful companion commands:
+
+```bash
+npm run test:run
+npm run demo:build
+```
+
+The playground is designed as a tool workbench rather than a generic gallery:
+
+- pattern rail on the left
+- animated preview stage in the center
+- semantic notes and reduced-motion controls on the right
+
 ## Why This Exists
 
 This project is meant to sit at the intersection of:
@@ -145,10 +180,10 @@ It should eventually become a strong answer to a real question:
 
 ## Status
 
-Early, but intentional.
+Early, but now demonstrable.
 
-The current version defines the initial system shape and vocabulary.
-The next milestone is a demo app proving the patterns in realistic product surfaces.
+The current version defines the initial system shape and includes a working demo playground for the core patterns.
+The next milestone is extracting a `toolmotion/react` adapter from the proven demo behaviors.
 
 ## License
 

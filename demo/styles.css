@@ -1,0 +1,575 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap");
+
+:root {
+  color-scheme: dark;
+  --bg: #101318;
+  --bg-warm: #181d24;
+  --panel: rgba(27, 33, 42, 0.92);
+  --panel-strong: rgba(18, 23, 29, 0.94);
+  --line: rgba(232, 216, 196, 0.12);
+  --line-strong: rgba(232, 216, 196, 0.22);
+  --text: #f3eadc;
+  --muted: #9fa8b7;
+  --accent: #ffb267;
+  --accent-soft: rgba(255, 178, 103, 0.14);
+  --mint: #8cdfb0;
+  --cyan: #8cc8ff;
+  --rose: #f89e98;
+  --lime: #d2ee79;
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(140, 200, 255, 0.08), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(255, 178, 103, 0.1), transparent 30%),
+    linear-gradient(180deg, #12171d 0%, #0c1015 100%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at center, black, transparent 92%);
+  pointer-events: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app-shell {
+  padding: 32px;
+}
+
+.hero-strip {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+  align-items: end;
+  margin-bottom: 24px;
+  padding: 28px 32px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background:
+    linear-gradient(135deg, rgba(255, 178, 103, 0.08), transparent 36%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent),
+    rgba(17, 22, 29, 0.88);
+  box-shadow: var(--shadow);
+}
+
+.hero-strip h1,
+.preview-toolbar h2,
+.detail-card strong,
+.floating-panel h3,
+.modal-card h3,
+.progress-card h3 {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.hero-strip h1 {
+  font-size: clamp(2.2rem, 4vw, 4rem);
+  line-height: 0.95;
+  max-width: 12ch;
+}
+
+.hero-copy {
+  margin: 0;
+  max-width: 38ch;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.kicker,
+.eyebrow,
+.scene-topbar,
+.command-chip,
+.command-hint,
+kbd {
+  font-family: "IBM Plex Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.7rem;
+}
+
+.kicker {
+  margin: 0 0 10px;
+  color: var(--accent);
+}
+
+.workbench-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr) 300px;
+  gap: 20px;
+  align-items: start;
+}
+
+.pattern-rail,
+.preview-stage-shell,
+.detail-card {
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+
+.pattern-rail {
+  padding: 18px;
+  position: sticky;
+  top: 24px;
+}
+
+.rail-header p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.pattern-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.pattern-button {
+  width: 100%;
+  text-align: left;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.pattern-button:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-1px);
+}
+
+.pattern-button.active {
+  border-color: rgba(255, 178, 103, 0.45);
+  background: linear-gradient(135deg, rgba(255, 178, 103, 0.2), rgba(255, 255, 255, 0.04));
+}
+
+.pattern-button-title,
+.pattern-button-copy {
+  display: block;
+}
+
+.pattern-button-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1rem;
+}
+
+.pattern-button-copy {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.preview-column {
+  display: grid;
+  gap: 14px;
+}
+
+.preview-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.toolbar-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.switch-button,
+.replay-button,
+.ghost-button,
+.danger-button {
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  padding: 10px 14px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.switch-button.active,
+.replay-button:hover,
+.danger-button {
+  border-color: rgba(255, 178, 103, 0.45);
+}
+
+.switch-button.active,
+.danger-button {
+  background: linear-gradient(135deg, rgba(255, 178, 103, 0.18), rgba(255, 127, 80, 0.16));
+}
+
+.preview-stage-shell {
+  min-height: 620px;
+  padding: 18px;
+  background:
+    radial-gradient(circle at top right, rgba(140, 200, 255, 0.08), transparent 26%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent),
+    var(--panel-strong);
+}
+
+.preview-frame,
+.scene {
+  height: 100%;
+}
+
+.scene {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 16px;
+}
+
+.scene-topbar {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  padding: 8px 4px 0;
+}
+
+.scene-split,
+.scene-overlay-background,
+.scene-toast-grid,
+.scene-progress,
+.scene-form,
+.scene-rows {
+  min-height: 0;
+}
+
+.scene-board,
+.scene-log,
+.floating-panel,
+.command-deck,
+.toast-shell,
+.modal-card,
+.form-shell,
+.progress-card,
+.table-shell {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.scene-split {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 16px;
+}
+
+.scene-board {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 18px;
+}
+
+.scene-board-card,
+.scene-log,
+.toast-shell,
+.progress-card,
+.modal-card,
+.form-shell {
+  padding: 18px;
+}
+
+.scene-board-card {
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.scene-board-card.strong,
+.progress-card {
+  background: linear-gradient(135deg, rgba(140, 200, 255, 0.14), rgba(255, 178, 103, 0.06));
+}
+
+.scene-board-card.muted {
+  opacity: 0.6;
+}
+
+.scene-board-card p,
+.scene-log,
+.floating-panel p,
+.modal-card p,
+.form-shell p,
+.progress-card p,
+.scene-caption,
+.detail-card p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.mini-list {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.floating-panel {
+  align-self: stretch;
+  padding: 18px;
+  background:
+    linear-gradient(180deg, rgba(255, 178, 103, 0.08), transparent),
+    rgba(18, 23, 29, 0.92);
+}
+
+.token-grid,
+.highlight-list {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.token-grid span,
+.highlight-list span,
+.accent-note {
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.overlay-columns {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.command-deck,
+.modal-card {
+  width: min(560px, 100%);
+  margin: auto;
+  padding: 20px;
+  background:
+    linear-gradient(180deg, rgba(140, 200, 255, 0.08), transparent 32%),
+    rgba(12, 15, 20, 0.94);
+}
+
+.command-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.command-chip,
+.status-chip,
+kbd {
+  border-radius: 999px;
+  padding: 6px 9px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.command-title {
+  display: block;
+  margin-bottom: 16px;
+  font-size: 1.15rem;
+}
+
+.command-list {
+  display: grid;
+  gap: 10px;
+}
+
+.command-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.command-item.selected {
+  outline: 1px solid rgba(140, 200, 255, 0.34);
+  background: rgba(140, 200, 255, 0.12);
+}
+
+.scene-toast-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 16px;
+}
+
+.toast-stack {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.toast-shell.active {
+  background: linear-gradient(135deg, rgba(248, 158, 152, 0.12), rgba(255, 255, 255, 0.04));
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.table-shell {
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 110px;
+  gap: 12px;
+  align-items: center;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.table-row.hot {
+  background: linear-gradient(135deg, rgba(210, 238, 121, 0.16), rgba(255, 178, 103, 0.08));
+}
+
+.table-row.muted {
+  opacity: 0.72;
+}
+
+.form-shell {
+  max-width: 540px;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.field-shell {
+  display: grid;
+  gap: 10px;
+}
+
+.field-label {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.field-shell input {
+  border-radius: 16px;
+  border: 1px solid var(--line-strong);
+  background: rgba(7, 10, 13, 0.75);
+  color: var(--text);
+  padding: 14px 16px;
+}
+
+.validation-card {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(255, 178, 103, 0.14), rgba(248, 158, 152, 0.08));
+}
+
+.progress-card {
+  max-width: 520px;
+}
+
+.status-lane {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.status-chip.muted {
+  color: var(--muted);
+}
+
+.status-chip.live {
+  background: rgba(140, 223, 176, 0.18);
+  color: var(--mint);
+}
+
+.detail-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.detail-card {
+  padding: 18px;
+}
+
+.accent-note {
+  display: inline-flex;
+  margin-top: 14px;
+}
+
+@media (max-width: 1120px) {
+  .workbench-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .pattern-rail {
+    position: static;
+  }
+
+  .hero-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .scene-split,
+  .scene-toast-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    padding: 18px;
+  }
+
+  .hero-strip,
+  .preview-stage-shell,
+  .detail-card,
+  .pattern-rail {
+    border-radius: 22px;
+  }
+
+  .preview-toolbar {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .table-row {
+    grid-template-columns: 1fr;
+  }
+}

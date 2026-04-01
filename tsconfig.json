@@ -5,6 +5,8 @@
     "moduleResolution": "Bundler",
     "declaration": true,
     "strict": true,
+    "jsx": "react-jsx",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
@@ -12,7 +14,9 @@
     "noEmit": true
   },
   "include": [
-    "src"
+    "src",
+    "demo",
+    "tests",
+    "vite.config.ts"
   ]
 }
-
