@@ -1,0 +1,140 @@
+# toolmotion
+
+Motion system for complex tools.
+
+`toolmotion` is a web-first set of motion tokens and interaction patterns for dense, keyboard-heavy, stateful software: internal tools, AI workspaces, developer products, dashboards, admin panels, and workflow apps.
+
+Most animation libraries optimize for marketing pages or generic app polish.
+This project is for a different class of software:
+
+- tools with lots of state
+- tools with logs, panels, tables, inspectors, and background jobs
+- tools where motion must clarify, not distract
+- tools where keyboard speed and interruption matter
+
+## Design Goal
+
+Build a reusable motion system for software that people work in for hours.
+
+That means motion should be:
+
+- `fast`
+- `interruptible`
+- `state-preserving`
+- `dense-interface friendly`
+- `reduced-motion aware`
+- `good at communicating system change`
+
+## What Is In Scope
+
+`toolmotion` starts with:
+
+- semantic duration and easing tokens
+- spring presets for productivity software
+- reusable motion patterns for tool UIs
+- guidance for when not to animate
+
+Examples of target patterns:
+
+- command menus
+- inspector panels
+- side sheets
+- toasts
+- row insertion and removal
+- inline validation
+- loading and completion transitions
+- layout continuity between views
+
+## What Is Not In Scope
+
+- decorative landing-page motion
+- novelty animation for its own sake
+- hero sections and scroll-jacking
+- overly bouncy consumer-app defaults
+
+## Principles
+
+See [docs/PRINCIPLES.md](docs/PRINCIPLES.md).
+
+Short version:
+
+1. Motion should explain change.
+2. Motion should never fight keyboard speed.
+3. Exit transitions should be quieter than enter transitions.
+4. High-frequency interactions should barely animate.
+5. Dense tools need continuity more than spectacle.
+
+## Package Shape
+
+The initial package exports:
+
+- motion tokens
+- spring presets
+- semantic pattern definitions
+
+These are plain TypeScript objects so you can adapt them to `motion`, CSS transitions, or your own rendering layer.
+
+## Example
+
+```ts
+import { getPattern, springs } from "toolmotion";
+
+const panel = getPattern("panel");
+
+// Example with motion/react
+const motionProps = {
+  initial: panel.initial,
+  animate: panel.animate,
+  exit: panel.exit,
+  transition: panel.transition ?? springs.productive,
+};
+```
+
+## Initial Patterns
+
+- `panel`
+- `commandMenu`
+- `inspector`
+- `toast`
+- `modal`
+- `rowInsert`
+- `inlineValidation`
+- `progressSwap`
+
+## Roadmap
+
+See [ROADMAP.md](ROADMAP.md).
+
+The immediate plan is:
+
+1. stabilize principles and pattern vocabulary
+2. add docs and live demos
+3. create a `motion/react` adapter
+4. build example tool surfaces using the system
+5. explore a SwiftUI companion once the semantics are stable
+
+## Why This Exists
+
+This project is meant to sit at the intersection of:
+
+- interaction systems
+- design engineering
+- developer tools
+- AI-native interfaces
+- product software with real operational complexity
+
+It should eventually become a strong answer to a real question:
+
+`What should motion feel like in serious software?`
+
+## Status
+
+Early, but intentional.
+
+The current version defines the initial system shape and vocabulary.
+The next milestone is a demo app proving the patterns in realistic product surfaces.
+
+## License
+
+MIT
+
