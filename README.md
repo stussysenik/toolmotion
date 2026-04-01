@@ -74,6 +74,22 @@ The initial package exports:
 
 These are plain TypeScript objects so you can adapt them to `motion`, CSS transitions, or your own rendering layer.
 
+## Framework Stance
+
+`toolmotion` is intentionally framework-light.
+
+The plan is:
+
+- framework-agnostic core package
+- React adapter first
+- Vite-powered demo app
+- other frameworks only after the system is proven
+
+This is why the project is not starting inside Redwood, SvelteKit, or Remix.
+
+Those can become good consumers later.
+They are not the right foundation for the system itself.
+
 ## Example
 
 ```ts
@@ -137,4 +153,3 @@ The next milestone is a demo app proving the patterns in realistic product surfa
 ## License
 
 MIT
-
