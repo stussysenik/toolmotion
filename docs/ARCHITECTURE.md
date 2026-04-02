@@ -33,7 +33,7 @@ Must not include:
 
 ### 2. Framework Adapters
 
-This is the first planned expansion layer.
+This is now the first implemented expansion layer.
 
 Responsibilities:
 
@@ -43,7 +43,7 @@ Responsibilities:
 
 Examples:
 
-- `toolmotion/react`
+- `toolmotion/react` (implemented)
 - CSS helper adapters
 - future native mappings
 
@@ -81,6 +81,20 @@ The near-term shape is:
 - add architecture and contribution docs around it
 - add automated release tooling
 - add adapters and demo apps only when there is enough concrete code to justify a new package or app boundary
+
+## Documentation Architecture
+
+The project documentation is organized by audience and purpose:
+
+- **README** — landing page: 30-second pitch, quick start, pattern table, links to depth
+- **docs/VISION.md** — north star: problem statement, thesis, success criteria, differentiation
+- **docs/DESIGN.md** — design language: motion character, token philosophy, vocabulary rules, scope boundaries
+- **docs/PRINCIPLES.md** — the 10 design laws governing motion decisions
+- **docs/ARCHITECTURE.md** — this file: repository layers, boundary rules, doc map
+- **ROADMAP.md** — current status and phase plan
+- **CONTRIBUTING.md** — workflow, commit conventions, OpenSpec change process
+
+Each document has exactly one job. Content has a single canonical home — other documents may summarize in one sentence and link, but never duplicate paragraphs.
 
 ## Boundary Rules
 

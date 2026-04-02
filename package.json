@@ -19,13 +19,18 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js",
+      "require": "./dist/react.cjs"
     }
   },
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "tsup src/index.ts --format esm,cjs --dts",
+    "build": "tsup src/index.ts src/react.ts --format esm,cjs --dts",
     "check": "tsc --noEmit",
     "dev": "tsup src/index.ts --format esm,cjs --dts --watch",
     "demo": "vite demo",
@@ -36,7 +41,7 @@
     "release:dry-run": "semantic-release --dry-run",
     "test": "vitest",
     "test:run": "vitest run",
-    "validate": "npm run check && npm run test:run && npm run build && npm run demo:build"
+    "validate": "bun run check && bun run test:run && bun run build && bun run demo:build"
   },
   "keywords": [
     "motion",
@@ -66,6 +71,7 @@
     "vite": "^8.0.3",
     "vitest": "^4.1.2"
   },
+  "packageManager": "bun@1.1.32",
   "dependencies": {
     "motion": "^12.38.0",
     "react": "^19.2.4",

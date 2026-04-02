@@ -1,9 +1,4 @@
-import {
-  getPattern,
-  patterns,
-  type PatternName,
-  type PatternSpec
-} from "../../src/index.js";
+import { patterns, type PatternName } from "../../src/index.js";
 
 export type PreviewKind =
   | "anchored-panel"
@@ -23,7 +18,6 @@ export interface StoryPreview {
 
 export interface StoryCatalogEntry {
   patternName: PatternName;
-  pattern: PatternSpec;
   title: string;
   summary: string;
   surfaceLabel: string;
@@ -32,15 +26,9 @@ export interface StoryCatalogEntry {
   highlights: string[];
 }
 
-export interface ResolvedStoryMotionMode {
-  mode: "default" | "reduced";
-  pattern: PatternSpec;
-}
-
 export const storyCatalog = {
   panel: {
     patternName: "panel",
-    pattern: getPattern("panel"),
     title: "Panel",
     summary: "Anchored side panels that slide into dense workspaces without stealing the whole screen.",
     surfaceLabel: "Asset review lane",
@@ -54,7 +42,6 @@ export const storyCatalog = {
   },
   commandMenu: {
     patternName: "commandMenu",
-    pattern: getPattern("commandMenu"),
     title: "Command Menu",
     summary: "A keyboard-first overlay for fast action search, switching, and interruption-friendly command flow.",
     surfaceLabel: "Operator command deck",
@@ -68,7 +55,6 @@ export const storyCatalog = {
   },
   inspector: {
     patternName: "inspector",
-    pattern: getPattern("inspector"),
     title: "Inspector",
     summary: "Calmer detail panes for selection-driven interfaces where the main canvas should remain stable.",
     surfaceLabel: "Run metadata inspector",
@@ -82,7 +68,6 @@ export const storyCatalog = {
   },
   toast: {
     patternName: "toast",
-    pattern: getPattern("toast"),
     title: "Toast",
     summary: "Status toasts that inform the operator without becoming celebratory or noisy.",
     surfaceLabel: "Background sync notices",
@@ -96,7 +81,6 @@ export const storyCatalog = {
   },
   modal: {
     patternName: "modal",
-    pattern: getPattern("modal"),
     title: "Modal",
     summary: "Decisive blocking moments for destructive review, approvals, or dangerous state changes.",
     surfaceLabel: "Destructive approval gate",
@@ -110,7 +94,6 @@ export const storyCatalog = {
   },
   rowInsert: {
     patternName: "rowInsert",
-    pattern: getPattern("rowInsert"),
     title: "Row Insert",
     summary: "Continuity-friendly row addition for tables, feeds, and activity logs where structure matters.",
     surfaceLabel: "Live issue queue",
@@ -124,7 +107,6 @@ export const storyCatalog = {
   },
   inlineValidation: {
     patternName: "inlineValidation",
-    pattern: getPattern("inlineValidation"),
     title: "Inline Validation",
     summary: "Local, quiet validation feedback that helps without turning routine form work into theater.",
     surfaceLabel: "Runbook field feedback",
@@ -138,7 +120,6 @@ export const storyCatalog = {
   },
   progressSwap: {
     patternName: "progressSwap",
-    pattern: getPattern("progressSwap"),
     title: "Progress Swap",
     summary: "Status handoffs for jobs and saves that acknowledge change without calling attention to themselves.",
     surfaceLabel: "Batch job state lane",
@@ -160,24 +141,4 @@ export function getPlayablePatternNames(): PatternName[] {
 
 export function getStoryByPattern(name: PatternName): StoryCatalogEntry {
   return storyCatalog[name];
-}
-
-export function resolveStoryMotionMode(
-  story: StoryCatalogEntry,
-  prefersReducedMotion: boolean
-): ResolvedStoryMotionMode {
-  if (!prefersReducedMotion || !story.pattern.reducedMotion) {
-    return {
-      mode: "default",
-      pattern: story.pattern
-    };
-  }
-
-  return {
-    mode: "reduced",
-    pattern: {
-      ...story.pattern,
-      ...story.pattern.reducedMotion
-    }
-  };
 }

@@ -18,11 +18,11 @@ The demo application SHALL present the current motion patterns inside curated sc
 - **THEN** the application renders a scene that demonstrates the selected pattern in a tool-oriented interface context
 
 ### Requirement: Playground supports reduced-motion previewing
-The demo application SHALL allow developers to switch between default and reduced-motion behavior for the active story.
+The demo application SHALL allow developers to switch between default and reduced-motion behavior for the active story through the shared React adapter instead of demo-local motion mapping.
 
 #### Scenario: Developer enables reduced motion
 - **WHEN** a developer turns on reduced motion in the playground
-- **THEN** the active preview replays using the reduced-motion variant while preserving the same interface context
+- **THEN** the active preview replays using the reduced-motion variant returned by the React adapter while preserving the same interface context
 
 ### Requirement: Playground supports explicit replay
 The demo application SHALL provide a way to replay the active motion sequence without requiring a page refresh.
@@ -30,3 +30,4 @@ The demo application SHALL provide a way to replay the active motion sequence wi
 #### Scenario: Developer replays a story
 - **WHEN** a developer activates the replay control
 - **THEN** the current story restarts its transition sequence in the selected motion mode
+

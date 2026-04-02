@@ -1,189 +1,83 @@
 # toolmotion
 
-Motion system for complex tools.
+> Motion system for complex, productivity-focused software.
 
-`toolmotion` is a web-first set of motion tokens and interaction patterns for dense, keyboard-heavy, stateful software: internal tools, AI workspaces, developer products, dashboards, admin panels, and workflow apps.
+toolmotion is a semantic motion vocabulary for software where people spend hours working — dashboards, admin panels, AI workspaces, developer tools, and workflow applications. It provides pre-tuned tokens, spring presets, and interaction patterns that make dense, stateful interfaces feel fast, clear, and alive without being noisy.
 
-Most animation libraries optimize for marketing pages or generic app polish.
-This project is for a different class of software:
+## The Problem
 
-- tools with lots of state
-- tools with logs, panels, tables, inspectors, and background jobs
-- tools where motion must clarify, not distract
-- tools where keyboard speed and interruption matter
+Most animation libraries optimize for marketing pages and consumer apps. When teams building serious software need motion, they face a gap:
 
-## Design Goal
+- Consumer-app defaults (bouncy, playful, celebratory) feel wrong in tools with tables, inspectors, and background jobs
+- Hand-rolling animation values for every panel, toast, and command menu wastes time and produces inconsistency
+- Reduced motion is treated as a late accessibility patch, not a design contract
+- Nobody has built a motion system that takes keyboard speed, information density, and interruptibility seriously
 
-Build a reusable motion system for software that people work in for hours.
+## The Approach
 
-That means motion should be:
+- **Semantic, not decorative** — every pattern has a job: explain state change, preserve context, communicate hierarchy
+- **Springs over keyframes** — physics-based motion is interruptible by nature; users don't wait for animations to finish
+- **Reduced motion built in** — every pattern ships with a reduced-motion variant as part of the API contract
+- **Framework-agnostic core** — plain TypeScript tokens and patterns you can use with any animation runtime, plus a React adapter at `toolmotion/react`
 
-- `fast`
-- `interruptible`
-- `state-preserving`
-- `dense-interface friendly`
-- `reduced-motion aware`
-- `good at communicating system change`
+## Quick Start
 
-## What Is In Scope
-
-`toolmotion` starts with:
-
-- semantic duration and easing tokens
-- spring presets for productivity software
-- reusable motion patterns for tool UIs
-- guidance for when not to animate
-
-Examples of target patterns:
-
-- command menus
-- inspector panels
-- side sheets
-- toasts
-- row insertion and removal
-- inline validation
-- loading and completion transitions
-- layout continuity between views
-
-## What Is Not In Scope
-
-- decorative landing-page motion
-- novelty animation for its own sake
-- hero sections and scroll-jacking
-- overly bouncy consumer-app defaults
-
-## Principles
-
-See [docs/PRINCIPLES.md](docs/PRINCIPLES.md).
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the repository layer map.
-
-Short version:
-
-1. Motion should explain change.
-2. Motion should never fight keyboard speed.
-3. Exit transitions should be quieter than enter transitions.
-4. High-frequency interactions should barely animate.
-5. Dense tools need continuity more than spectacle.
-
-## Package Shape
-
-The initial package exports:
-
-- motion tokens
-- spring presets
-- semantic pattern definitions
-
-These are plain TypeScript objects so you can adapt them to `motion`, CSS transitions, or your own rendering layer.
-
-## Framework Stance
-
-`toolmotion` is intentionally framework-light.
-
-The plan is:
-
-- framework-agnostic core package
-- React adapter first
-- Vite-powered demo app
-- other frameworks only after the system is proven
-
-This is why the project is not starting inside Redwood, SvelteKit, or Remix.
-
-Those can become good consumers later.
-They are not the right foundation for the system itself.
-
-## Example
+```bash
+npm install toolmotion
+```
 
 ```ts
 import { getPattern, springs } from "toolmotion";
 
 const panel = getPattern("panel");
-
-// Example with motion/react
-const motionProps = {
-  initial: panel.initial,
-  animate: panel.animate,
-  exit: panel.exit,
-  transition: panel.transition ?? springs.productive,
-};
+// → { initial, animate, exit, transition, reducedMotion, notes, useFor }
 ```
 
-## Initial Patterns
+With the React adapter:
 
-- `panel`
-- `commandMenu`
-- `inspector`
-- `toast`
-- `modal`
-- `rowInsert`
-- `inlineValidation`
-- `progressSwap`
+```tsx
+import { motion } from "motion/react";
+import { usePatternMotion } from "toolmotion/react";
 
-## Roadmap
+function CommandDeck() {
+  const { props } = usePatternMotion("commandMenu");
+  return <motion.div {...props}>Palette</motion.div>;
+}
+```
 
-See [ROADMAP.md](ROADMAP.md).
+## Patterns
 
-The immediate plan is:
+| Pattern | Intent | Common Surfaces |
+|---------|--------|-----------------|
+| `panel` | Anchored side surface entering from an edge | Inspector, side panel, split-view detail |
+| `commandMenu` | Immediate keyboard-opened overlay | Command palette, quick switcher, spotlight |
+| `inspector` | Calm detail pane anchored to selection | Properties panel, metadata drawer |
+| `toast` | Informative, not celebratory notification | Toast, banner, ephemeral success state |
+| `modal` | Decisive blocking moment with weight | Dialog, confirmation, destructive action |
+| `rowInsert` | Structural continuity in lists and tables | Table row, feed item, filter result |
+| `inlineValidation` | Local, quiet form feedback | Field help, inline error, assistive text |
+| `progressSwap` | Status handoff without drawing attention | Job status, run state, save state |
 
-1. stabilize principles and pattern vocabulary
-2. add docs and live demos
-3. create a `motion/react` adapter
-4. build example tool surfaces using the system
-5. explore a SwiftUI companion once the semantics are stable
-
-## Project Workflow
-
-This repository now uses:
-
-- OpenSpec for change planning under `openspec/changes/`
-- conventional commits for release intent
-- `semantic-release` for automated GitHub and npm releases from `main`
-
-Contribution details live in [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Demo Playground
-
-The repo now includes a React/Vite playground for the current pattern set.
-
-Run it locally:
+## Demo
 
 ```bash
-npm install
-npm run demo
+npm install && npm run demo
 ```
 
-Useful companion commands:
+The playground shows each pattern in realistic tool surfaces with reduced-motion toggling and replay controls.
 
-```bash
-npm run test:run
-npm run demo:build
-```
+## Learn More
 
-The playground is designed as a tool workbench rather than a generic gallery:
-
-- pattern rail on the left
-- animated preview stage in the center
-- semantic notes and reduced-motion controls on the right
-
-## Why This Exists
-
-This project is meant to sit at the intersection of:
-
-- interaction systems
-- design engineering
-- developer tools
-- AI-native interfaces
-- product software with real operational complexity
-
-It should eventually become a strong answer to a real question:
-
-`What should motion feel like in serious software?`
+- [Vision](docs/VISION.md) — why this exists and where it's going
+- [Design Language](docs/DESIGN.md) — token philosophy, motion character, vocabulary rules
+- [Principles](docs/PRINCIPLES.md) — the 10 design laws
+- [Architecture](docs/ARCHITECTURE.md) — repository layers and boundary rules
+- [Roadmap](ROADMAP.md) — what's done and what's next
+- [Contributing](CONTRIBUTING.md) — workflow, commits, and OpenSpec changes
 
 ## Status
 
-Early, but now demonstrable.
-
-The current version defines the initial system shape and includes a working demo playground for the core patterns.
-The next milestone is extracting a `toolmotion/react` adapter from the proven demo behaviors.
+Early, but demonstrable and consumable. The current version defines the initial motion vocabulary, includes a working demo playground, and ships a React adapter with system-aware reduced-motion support. The next milestone is visual regression coverage and dogfooding the system in a real tool surface.
 
 ## License
 

@@ -3,9 +3,7 @@ import { describe, expect, it } from "vitest";
 import { patterns } from "../../src/index.js";
 import {
   getPlayablePatternNames,
-  getStoryByPattern,
-  resolveStoryMotionMode,
-  storyCatalog
+  getStoryByPattern
 } from "../../demo/lib/story-catalog";
 
 describe("storyCatalog", () => {
@@ -25,15 +23,5 @@ describe("storyCatalog", () => {
       expect(story.preview.accentTone.length).toBeGreaterThan(3);
       expect(story.preview.notes.length).toBeGreaterThan(12);
     }
-  });
-
-  it("resolves reduced-motion previews without changing the selected story", () => {
-    const story = storyCatalog.commandMenu;
-
-    expect(resolveStoryMotionMode(story, false).mode).toBe("default");
-    expect(resolveStoryMotionMode(story, true).mode).toBe("reduced");
-    expect(resolveStoryMotionMode(story, true).pattern.animate).toEqual(
-      story.pattern.reducedMotion?.animate
-    );
   });
 });

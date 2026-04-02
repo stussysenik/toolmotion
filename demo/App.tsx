@@ -1,14 +1,31 @@
 import { startTransition, useMemo, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 
 import type { PatternName } from "../src/index.js";
+import { usePatternMotion } from "../src/react.js";
 import { PreviewScene } from "./components/PreviewScene";
 import {
   getPlayablePatternNames,
-  getStoryByPattern,
-  resolveStoryMotionMode
+  getStoryByPattern
 } from "./lib/story-catalog";
 
 const playablePatternNames = getPlayablePatternNames();
+
+/* Jakub Krehel enter recipe: opacity + translateY + blur */
+const fadeUp = {
+  hidden: { opacity: 0, y: 8, filter: "blur(4px)" },
+  show: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { type: "spring", duration: 0.45, bounce: 0 }
+  }
+};
+
+const stagger = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.06 } }
+};
 
 export function App() {
   const [selectedPatternName, setSelectedPatternName] = useState<PatternName>("commandMenu");
@@ -19,10 +36,9 @@ export function App() {
     () => getStoryByPattern(selectedPatternName),
     [selectedPatternName]
   );
-  const activeMotionMode = useMemo(
-    () => resolveStoryMotionMode(activeStory, prefersReducedMotion),
-    [activeStory, prefersReducedMotion]
-  );
+  const activeMotion = usePatternMotion(activeStory.patternName, {
+    reducedMotion: prefersReducedMotion
+  });
 
   function selectStory(name: PatternName) {
     startTransition(() => {
@@ -36,23 +52,32 @@ export function App() {
   }
 
   return (
-    <main className="app-shell">
-      <header className="hero-strip">
+    <motion.main
+      className="app-shell"
+      initial="hidden"
+      animate="show"
+      variants={stagger}
+    >
+      <motion.header className="hero-strip" variants={fadeUp}>
         <div>
-          <p className="kicker">toolmotion playground</p>
-          <h1>Motion for dense software, shown in working surfaces.</h1>
+          <p className="kicker">toolmotion</p>
+          <h1>Motion for dense software.</h1>
         </div>
         <p className="hero-copy">
-          This workbench uses the core package directly, then stages each pattern inside a
-          product-like scene so the semantics can be tested instead of merely described.
+          Semantic patterns staged in working surfaces — test the motion,
+          not just read about it.
         </p>
-      </header>
+      </motion.header>
 
-      <div className="workbench-layout">
-        <aside className="pattern-rail" aria-label="Pattern navigation">
+      <motion.div className="workbench-layout" variants={stagger}>
+        <motion.aside
+          className="pattern-rail"
+          aria-label="Pattern navigation"
+          variants={fadeUp}
+        >
           <div className="rail-header">
             <span className="kicker">patterns</span>
-            <p>Choose a semantic pattern. Each preview is intentionally grounded in a serious tool workflow.</p>
+            <p>Each preview is grounded in a real tool workflow.</p>
           </div>
           <div className="pattern-list">
             {playablePatternNames.map((name) => {
@@ -73,14 +98,22 @@ export function App() {
               );
             })}
           </div>
-        </aside>
+        </motion.aside>
 
-        <section className="preview-column">
+        <motion.section className="preview-column" variants={fadeUp}>
           <div className="preview-toolbar">
-            <div>
-              <p className="kicker">active preview</p>
-              <h2>{activeStory.title}</h2>
-            </div>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeStory.patternName}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.2 }}
+              >
+                <p className="kicker">active preview</p>
+                <h2>{activeStory.title}</h2>
+              </motion.div>
+            </AnimatePresence>
             <div className="toolbar-actions">
               <button
                 aria-checked={prefersReducedMotion}
@@ -99,38 +132,56 @@ export function App() {
 
           <div className="preview-stage-shell">
             <PreviewScene
-              motionSpec={activeMotionMode.pattern}
+              motionProps={activeMotion.props}
               replayKey={replayKey}
               story={activeStory}
             />
           </div>
-        </section>
+        </motion.section>
 
-        <aside className="detail-panel">
-          <div className="detail-card">
-            <p className="kicker">preview mode</p>
-            <strong>Preview mode: {activeMotionMode.mode}</strong>
-            <p>{activeStory.summary}</p>
-          </div>
-          <div className="detail-card">
-            <p className="kicker">why it exists</p>
-            <p>{activeStory.useCase}</p>
-          </div>
-          <div className="detail-card">
-            <p className="kicker">surface notes</p>
-            <p>{activeStory.preview.notes}</p>
-            <span className="accent-note">{activeStory.preview.accentTone}</span>
-          </div>
-          <div className="detail-card">
-            <p className="kicker">motion cues</p>
-            <div className="highlight-list">
-              {activeStory.highlights.map((highlight) => (
-                <span key={highlight}>{highlight}</span>
-              ))}
+        <AnimatePresence mode="wait">
+          <motion.aside
+            className="detail-panel"
+            key={selectedPatternName}
+            initial={{ opacity: 0, y: 6, filter: "blur(4px)" }}
+            animate={{
+              opacity: 1,
+              y: 0,
+              filter: "blur(0px)",
+              transition: { type: "spring", duration: 0.35, bounce: 0 }
+            }}
+            exit={{
+              opacity: 0,
+              y: -4,
+              filter: "blur(4px)",
+              transition: { duration: 0.15 }
+            }}
+          >
+            <div className="detail-card">
+              <p className="kicker">preview mode</p>
+              <strong>Preview mode: {activeMotion.mode}</strong>
+              <p>{activeStory.summary}</p>
             </div>
-          </div>
-        </aside>
-      </div>
-    </main>
+            <div className="detail-card">
+              <p className="kicker">why it exists</p>
+              <p>{activeStory.useCase}</p>
+            </div>
+            <div className="detail-card">
+              <p className="kicker">surface notes</p>
+              <p>{activeStory.preview.notes}</p>
+              <span className="accent-note">{activeStory.preview.accentTone}</span>
+            </div>
+            <div className="detail-card">
+              <p className="kicker">motion cues</p>
+              <div className="highlight-list">
+                {activeStory.highlights.map((highlight) => (
+                  <span key={highlight}>{highlight}</span>
+                ))}
+              </div>
+            </div>
+          </motion.aside>
+        </AnimatePresence>
+      </motion.div>
+    </motion.main>
   );
 }

@@ -1,35 +1,28 @@
 import { AnimatePresence, motion } from "motion/react";
 
-import type { PatternSpec } from "../../src/index.js";
+import type { ToolmotionMotionProps } from "../../src/react.js";
 import type { StoryCatalogEntry } from "../lib/story-catalog";
 
 interface PreviewSceneProps {
-  motionSpec: PatternSpec;
+  motionProps: ToolmotionMotionProps;
   replayKey: number;
   story: StoryCatalogEntry;
 }
 
 type MotionElementProps = {
-  spec: PatternSpec;
   className?: string;
   children: React.ReactNode;
-};
+} & ToolmotionMotionProps;
 
-function MotionElement({ spec, className, children }: MotionElementProps) {
+function MotionElement({ className, children, ...motionProps }: MotionElementProps) {
   return (
-    <motion.div
-      animate={spec.animate as never}
-      className={className}
-      exit={spec.exit as never}
-      initial={spec.initial as never}
-      transition={spec.transition as never}
-    >
+    <motion.div className={className} {...motionProps}>
       {children}
     </motion.div>
   );
 }
 
-function PanelScene({ story, motionSpec }: PreviewSceneProps) {
+function PanelScene({ story, motionProps }: PreviewSceneProps) {
   return (
     <div className="scene scene-panel">
       <div className="scene-topbar">
@@ -53,7 +46,7 @@ function PanelScene({ story, motionSpec }: PreviewSceneProps) {
           </div>
         </div>
         <AnimatePresence initial={false} mode="wait">
-          <MotionElement className="floating-panel" key={`panel-${story.patternName}`} spec={motionSpec}>
+          <MotionElement className="floating-panel" key={`panel-${story.patternName}`} {...motionProps}>
             <span className="eyebrow">Context</span>
             <h3>{story.surfaceLabel}</h3>
             <p>{story.preview.notes}</p>
@@ -69,7 +62,7 @@ function PanelScene({ story, motionSpec }: PreviewSceneProps) {
   );
 }
 
-function CommandMenuScene({ story, motionSpec }: PreviewSceneProps) {
+function CommandMenuScene({ story, motionProps }: PreviewSceneProps) {
   return (
     <div className="scene scene-overlay">
       <div className="scene-topbar">
@@ -93,7 +86,7 @@ function CommandMenuScene({ story, motionSpec }: PreviewSceneProps) {
           </div>
         </div>
         <AnimatePresence initial={false} mode="wait">
-          <MotionElement className="command-deck" key={`command-${story.patternName}`} spec={motionSpec}>
+          <MotionElement className="command-deck" key={`command-${story.patternName}`} {...motionProps}>
             <div className="command-header">
               <span className="command-chip">actions</span>
               <span className="command-hint">jump anywhere</span>
@@ -120,7 +113,7 @@ function CommandMenuScene({ story, motionSpec }: PreviewSceneProps) {
   );
 }
 
-function ToastScene({ story, motionSpec }: PreviewSceneProps) {
+function ToastScene({ story, motionProps }: PreviewSceneProps) {
   return (
     <div className="scene scene-toast">
       <div className="scene-topbar">
@@ -139,7 +132,7 @@ function ToastScene({ story, motionSpec }: PreviewSceneProps) {
             <strong>Audit snapshot exported</strong>
           </div>
           <AnimatePresence initial={false} mode="wait">
-            <MotionElement className="toast-shell active" key={`toast-${story.patternName}`} spec={motionSpec}>
+            <MotionElement className="toast-shell active" key={`toast-${story.patternName}`} {...motionProps}>
               <span className="eyebrow">current</span>
               <strong>Workspace snapshot refreshed</strong>
               <p>{story.preview.notes}</p>
@@ -151,7 +144,7 @@ function ToastScene({ story, motionSpec }: PreviewSceneProps) {
   );
 }
 
-function ModalScene({ story, motionSpec }: PreviewSceneProps) {
+function ModalScene({ story, motionProps }: PreviewSceneProps) {
   return (
     <div className="scene scene-modal">
       <div className="scene-topbar">
@@ -165,7 +158,7 @@ function ModalScene({ story, motionSpec }: PreviewSceneProps) {
           <p>This action will interrupt live sessions in three regions.</p>
         </div>
         <AnimatePresence initial={false} mode="wait">
-          <MotionElement className="modal-card" key={`modal-${story.patternName}`} spec={motionSpec}>
+          <MotionElement className="modal-card" key={`modal-${story.patternName}`} {...motionProps}>
             <span className="eyebrow">Final confirmation</span>
             <h3>Confirm rollback</h3>
             <p>{story.preview.notes}</p>
@@ -184,7 +177,7 @@ function ModalScene({ story, motionSpec }: PreviewSceneProps) {
   );
 }
 
-function RowInsertScene({ story, motionSpec }: PreviewSceneProps) {
+function RowInsertScene({ story, motionProps }: PreviewSceneProps) {
   return (
     <div className="scene scene-rows">
       <div className="scene-topbar">
@@ -198,7 +191,7 @@ function RowInsertScene({ story, motionSpec }: PreviewSceneProps) {
           <span>triaged</span>
         </div>
         <AnimatePresence initial={false} mode="wait">
-          <MotionElement className="table-row hot" key={`row-${story.patternName}`} spec={motionSpec}>
+          <MotionElement className="table-row hot" key={`row-${story.patternName}`} {...motionProps}>
             <span>SEV-1</span>
             <span>Payment token refresh failing</span>
             <span>new</span>
@@ -215,7 +208,7 @@ function RowInsertScene({ story, motionSpec }: PreviewSceneProps) {
   );
 }
 
-function ValidationScene({ story, motionSpec }: PreviewSceneProps) {
+function ValidationScene({ story, motionProps }: PreviewSceneProps) {
   return (
     <div className="scene scene-form">
       <div className="scene-topbar">
@@ -228,7 +221,7 @@ function ValidationScene({ story, motionSpec }: PreviewSceneProps) {
           <input defaultValue="4800" name="concurrency" readOnly />
         </label>
         <AnimatePresence initial={false} mode="wait">
-          <MotionElement className="validation-card" key={`validation-${story.patternName}`} spec={motionSpec}>
+          <MotionElement className="validation-card" key={`validation-${story.patternName}`} {...motionProps}>
             <strong>Value exceeds safe threshold</strong>
             <p>{story.preview.notes}</p>
           </MotionElement>
@@ -238,7 +231,7 @@ function ValidationScene({ story, motionSpec }: PreviewSceneProps) {
   );
 }
 
-function ProgressScene({ story, motionSpec }: PreviewSceneProps) {
+function ProgressScene({ story, motionProps }: PreviewSceneProps) {
   return (
     <div className="scene scene-progress">
       <div className="scene-topbar">
@@ -252,7 +245,7 @@ function ProgressScene({ story, motionSpec }: PreviewSceneProps) {
         <div className="status-lane">
           <span className="status-chip muted">running</span>
           <AnimatePresence initial={false} mode="wait">
-            <MotionElement className="status-chip live" key={`progress-${story.patternName}`} spec={motionSpec}>
+            <MotionElement className="status-chip live" key={`progress-${story.patternName}`} {...motionProps}>
               verifying
             </MotionElement>
           </AnimatePresence>
@@ -262,9 +255,9 @@ function ProgressScene({ story, motionSpec }: PreviewSceneProps) {
   );
 }
 
-export function PreviewScene({ motionSpec, replayKey, story }: PreviewSceneProps) {
+export function PreviewScene({ motionProps, replayKey, story }: PreviewSceneProps) {
   const keyedProps = {
-    motionSpec,
+    motionProps,
     replayKey,
     story
   };

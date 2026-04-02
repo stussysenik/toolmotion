@@ -12,7 +12,7 @@ describe("App", () => {
 
     expect(screen.getByRole("heading", { name: /command menu/i })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /row insert/i }));
-    expect(screen.getByRole("heading", { name: /row insert/i })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /row insert/i })).toBeInTheDocument();
   });
 
   it("toggles reduced motion and updates the preview mode label", async () => {

@@ -1,105 +1,57 @@
 # Roadmap
 
-## Mission
+## Where We Are Now
 
-Create a reusable motion system for complex tools.
+toolmotion has a working foundation: 8 semantic patterns, motion tokens, spring presets, a React adapter, and a demo playground proving the system in realistic tool surfaces. The core vocabulary is coherent and the project is consumable via npm.
 
-The system should help teams build software that feels:
+What's missing is adoption infrastructure — documentation that communicates the vision clearly, visual regression coverage, and at least one real production tool using the system.
 
-- fast
-- clear
-- stable
-- professional
-- alive without being noisy
+For the full vision, see [docs/VISION.md](docs/VISION.md).
 
-## Phase 1: System Foundation
+## Phase 1: System Foundation (complete)
 
-Goal: define the semantics.
+Define the semantics that the entire system builds on.
 
-- establish motion principles
-- define duration, easing, distance, blur, and scale tokens
-- define spring presets for productivity software
-- define first pattern set
-- document when not to animate
+- Motion principles documented
+- Duration, easing, distance, blur, and scale tokens defined
+- Spring presets tuned for productivity software
+- First pattern set (8 patterns) with reduced-motion variants
+- Architecture and contribution docs
 
-Deliverables:
+## Phase 2: Pattern Demos (complete)
 
-- package exports
-- principles doc
-- initial pattern catalog
-- README with examples
+Prove the system works in realistic interfaces, not abstract galleries.
 
-## Phase 2: Pattern Demos
+- Demo playground running as a Vite app
+- Each pattern shown in a tool-oriented scene
+- Reduced-motion preview mode
+- Replay controls without page refresh
+- Story catalog with semantic metadata per pattern
 
-Goal: prove the system in real interfaces.
+## Phase 3: React Adapter (complete)
 
-Build demo surfaces for:
+Make adoption easy for React teams.
 
-- command menu
-- split view with inspector
-- streaming job log
-- table row insertion/removal
-- toast stack
-- modal and sheet choreography
-- loading/completion handoff
+- `toolmotion/react` subpath export
+- `resolvePatternMotion()` for static resolution
+- `usePatternMotion()` hook with system-aware reduced-motion
+- Full TypeScript type safety
 
-Deliverables:
+## Phase 4: Production Quality (in progress)
 
-- demo app
-- pattern-by-pattern docs
-- reduced-motion behavior examples
+Make the project credible for real adoption.
 
-## Phase 3: React Adapter
+- Tests for exported contracts and adapter behavior
+- Visual regression coverage for demo scenes
+- Performance profiling notes
+- Accessibility audit
+- Stable versioning via semantic-release
 
-Goal: make adoption easy.
+## Phase 5: Cross-Platform Expansion (future)
 
-- `motion/react` adapter helpers
-- typed variants and transitions
-- helpers for reduced motion
-- composable hooks for common tool patterns
+Validate the semantics beyond web.
 
-Deliverables:
-
-- `toolmotion/react`
-- usage guides
-- examples for React applications
-
-## Phase 4: Production Quality
-
-Goal: make the project credible for real adoption.
-
-- tests for exported contracts
-- visual regression coverage for demos
-- performance profiling notes
-- accessibility guidance
-- versioning and changelog
-
-Deliverables:
-
-- stable package API
-- release process
-- contributor guidelines
-
-## Phase 5: Cross-Platform Expansion
-
-Goal: validate the semantics beyond web.
-
-- explore SwiftUI counterpart
-- compare web and SwiftUI motion semantics
-- identify shared primitives vs platform-specific behavior
-
-Deliverables:
-
-- platform comparison doc
-- first SwiftUI pattern examples
-
-## First Public Release Criteria
-
-Release `v0.1.0` when:
-
-- the tokens feel coherent
-- at least 6 patterns are documented
-- there is a demo app proving them
-- reduced motion is built in
-- one real project uses the system
-
+- Explore SwiftUI counterpart
+- Compare web and native motion semantics
+- Identify shared primitives vs platform-specific behavior
+- First native pattern examples
